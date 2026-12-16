@@ -19,7 +19,7 @@ export function MovieListPage() {
 
   return (
     <main className="mx-auto w-full max-w-360 flex-1 px-20 py-12">
-      <h2 className="mb-6 text-[32px] font-bold">영화 목록</h2>
+      <h2 className="mb-6 text-[32px] font-bold">지금 인기 있는 영화</h2>
       {moviesQuery.isPending ? (
         <p className="py-24 text-center text-sm text-gray-500">영화 목록을 불러오는 중이에요.</p>
       ) : moviesQuery.isError ? (
