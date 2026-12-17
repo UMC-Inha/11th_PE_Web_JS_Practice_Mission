@@ -15,7 +15,7 @@ export function BookmarkButton({ movieId }: BookmarkButtonProps) {
 
   const isFavorite = favoriteStatusQuery.data?.result.isFavorite ?? false;
   const isPending =
-    favoriteStatusQuery.isPending ||
+    (Boolean(accessToken) && favoriteStatusQuery.isPending) ||
     createMutation.isPending ||
     deleteMutation.isPending;
 
