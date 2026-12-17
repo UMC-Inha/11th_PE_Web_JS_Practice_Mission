@@ -1,38 +1,42 @@
 "use client";
 
 import { useState } from "react";
-import { useQuery } from "@tanstack/react-query";
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { getMovies } from "../../api/movies/get-movies";
 import { MovieGrid } from "../../components/movies/movie-grid";
 import { Pagination } from "../../components/movies/pagination";
 import { getTmdbImageUrl } from "../../utils/movies/tmdb-images";
 
-const MOVIES_PER_PAGE = 10;
+// TMDB 목록 API는 500페이지까지만 요청할 수 있음
+const MAX_TMDB_PAGE = 500;
 
 export function MovieListPage() {
   const [page, setPage] = useState(1);
 
   const moviesQuery = useQuery({
-    queryKey: ["movies", "list", { page: 1 }],
-    queryFn: () => getMovies({ page: 1 }),
+    queryKey: ["movies", "list", { page }],
+    queryFn: () => getMovies({ page }),
+    // 다음 페이지를 불러오는 동안 이전 목록을 유지해 화면이 깜빡이지 않게 함
+    placeholderData: keepPreviousData,
   });
 
   const movies = moviesQuery.data?.results ?? [];
-  const totalPages = Math.max(1, Math.ceil(movies.length / MOVIES_PER_PAGE));
-  const pagedMovies = movies
-    .slice((page - 1) * MOVIES_PER_PAGE, page * MOVIES_PER_PAGE)
-    .map((movie) => ({
-      id: movie.id,
-      title: movie.title,
-      originalTitle: movie.original_title,
-      overview: movie.overview,
-      tagline: "",
-      posterPath: getTmdbImageUrl(movie.poster_path),
-      backdropPath: getTmdbImageUrl(movie.backdrop_path),
-      releaseDate: movie.release_date,
-      genres: [],
-      runtime: "",
-    }));
+  const totalPages = Math.min(
+    moviesQuery.data?.total_pages ?? 1,
+    MAX_TMDB_PAGE,
+  );
+  const pagedMovies = movies.map((movie) => ({
+    id: movie.id,
+    title: movie.title,
+    originalTitle: movie.original_title,
+    overview: movie.overview,
+    tagline: "",
+    posterPath: getTmdbImageUrl(movie.poster_path),
+    backdropPath: getTmdbImageUrl(movie.backdrop_path),
+    releaseDate: movie.release_date,
+    genres: [],
+    runtime: "",
+  }));
 
   return (
     <main className="mx-auto flex max-w-[1440px] flex-col items-start gap-5 px-20 py-6">

@@ -5,21 +5,18 @@ import { MovieGrid } from "../../components/movies/movie-grid";
 import { Pagination } from "../../components/movies/pagination";
 import { getTmdbImageUrl } from "../../utils/movies/tmdb-images";
 
-const MOVIES_PER_PAGE = 10;
 
 export function MovieListPage() {
   const [page, setPage] = useState(1);
 
   const moviesQuery = useQuery({
-    queryKey: ["movies", "list", { page: 1 }],
-    queryFn: () => getMovies({ page: 1 }),
+    queryKey: ["movies", "list", { page }],
+    queryFn: () => getMovies({ page }),
   });
 
   const movies = moviesQuery.data?.results ?? [];
-  const totalPages = Math.max(1, Math.ceil(movies.length / MOVIES_PER_PAGE));
-  const pagedMovies = movies
-    .slice((page - 1) * MOVIES_PER_PAGE, page * MOVIES_PER_PAGE)
-    .map((movie) => ({
+  const totalPages = moviesQuery.data?.total_pages ?? 1;
+  const pagedMovies = movies.map((movie) => ({
       id: movie.id,
       title: movie.title,
       originalTitle: movie.original_title,

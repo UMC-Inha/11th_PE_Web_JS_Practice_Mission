@@ -1,5 +1,8 @@
 import { cn } from "../../utils/cn";
 
+// 한 번에 보여줄 페이지 번호 개수
+const VISIBLE_PAGES = 5;
+
 type PaginationProps = {
   page: number;
   totalPages: number;
@@ -11,7 +14,15 @@ export function Pagination({
   totalPages,
   onPageChange,
 }: PaginationProps) {
-  const pages = Array.from({ length: totalPages }, (_, index) => index + 1);
+  // 현재 페이지가 가운데 오도록 하되, 첫/마지막 페이지를 넘지 않게 함
+  const startPage = Math.max(
+    1,
+    Math.min(page - Math.floor(VISIBLE_PAGES / 2), totalPages - VISIBLE_PAGES + 1),
+  );
+  const pages = Array.from(
+    { length: Math.min(VISIBLE_PAGES, totalPages) },
+    (_, index) => startPage + index,
+  );
 
   return (
     <nav
