@@ -41,7 +41,7 @@ export function MovieListPage() {
   return (
     <main className="mx-auto flex max-w-[1440px] flex-col items-start gap-5 px-20 py-6">
       <h1 className="text-[38px] leading-[44px] font-bold tracking-[-1.71px] text-[#17191E]">
-        영화 목록
+        인기있는 영화
       </h1>
       {moviesQuery.isPending ? (
         <p className="self-stretch py-20 text-center text-sm text-[#606774]">
