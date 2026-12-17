@@ -1,5 +1,8 @@
 import { cn } from "../../utils/cn";
 
+// 한 번에 보여줄 페이지 번호 개수
+const VISIBLE_PAGES = 10;
+
 type PaginationProps = {
   page: number;
   totalPages: number;
@@ -11,7 +14,13 @@ export function Pagination({
   totalPages,
   onPageChange,
 }: PaginationProps) {
-  const pages = Array.from({ length: totalPages }, (_, index) => index + 1);
+  // 1~10, 11~20처럼 현재 페이지가 속한 묶음의 번호만 보여줌
+  const startPage =
+    Math.floor((page - 1) / VISIBLE_PAGES) * VISIBLE_PAGES + 1;
+  const pages = Array.from(
+    { length: Math.min(VISIBLE_PAGES, totalPages - startPage + 1) },
+    (_, index) => startPage + index,
+  );
 
   return (
     <nav
