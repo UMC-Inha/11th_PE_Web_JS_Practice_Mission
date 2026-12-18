@@ -1,4 +1,6 @@
-import { useNavigate } from "@tanstack/react-router";
+"use client";
+
+import { useRouter } from "next/navigation";
 import { useQuery } from "@tanstack/react-query";
 import { getFavoriteStatus } from "../api/favorites/get-favorite-status";
 import { useAuthStore } from "../stores/auth-store";
@@ -12,7 +14,7 @@ interface BookmarkButtonProps {
 
 export function BookmarkButton({ movieId, variant = "icon" }: BookmarkButtonProps) {
   const token = useAuthStore((state) => state.accessToken);
-  const navigate = useNavigate();
+  const router = useRouter();
   const favoritesQuery = useFavoritesQuery();
   const statusQuery = useQuery({
     queryKey: ["favorites", "status", movieId, token],
@@ -29,7 +31,7 @@ export function BookmarkButton({ movieId, variant = "icon" }: BookmarkButtonProp
   function handleClick() {
     if (!token) {
       alert("로그인 후 즐겨찾기를 이용할 수 있어요.");
-      void navigate({ to: "/login" });
+      router.push("/login");
       return;
     }
     if (isPending) return;

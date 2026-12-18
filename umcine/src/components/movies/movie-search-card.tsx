@@ -1,4 +1,4 @@
-import { Link } from "@tanstack/react-router";
+import { MovieDetailLink } from "./movie-detail-link";
 import type { TmdbMovieListItem } from "../../api/movies/models";
 import { getTmdbPosterUrl } from "../../utils/movies/tmdb-image";
 
@@ -11,9 +11,8 @@ export function MovieSearchCard({ movie }: MovieSearchCardProps) {
     <li
       className="flex gap-5 border-b border-[#DCE0E6] py-5"
     >
-      <Link
-        to="/movies/$movieId"
-        params={{ movieId: String(movie.id) }}
+      <MovieDetailLink
+        movieId={movie.id}
         aria-label={`${movie.title} 상세 보기`}
         className="shrink-0"
       >
@@ -28,17 +27,16 @@ export function MovieSearchCard({ movie }: MovieSearchCardProps) {
             포스터 없음
           </div>
         )}
-      </Link>
+      </MovieDetailLink>
 
       <div className="min-w-0 flex-1 py-1">
-        <Link
-          to="/movies/$movieId"
-          params={{ movieId: String(movie.id) }}
+        <MovieDetailLink
+          movieId={movie.id}
         >
           <h3 className="mb-2 text-[18px] font-bold">
             {movie.title}
           </h3>
-        </Link>
+        </MovieDetailLink>
 
         <div className="mb-3 flex flex-wrap gap-x-3 text-[13px] text-[#969DA8]">
           <span>{movie.original_title}</span>
@@ -49,13 +47,12 @@ export function MovieSearchCard({ movie }: MovieSearchCardProps) {
           {movie.overview}
         </p>
 
-        <Link
-          to="/movies/$movieId"
-          params={{ movieId: String(movie.id) }}
+        <MovieDetailLink
+          movieId={movie.id}
           className="text-[14px] font-bold text-blue-600"
         >
           상세 보기 →
-        </Link>
+        </MovieDetailLink>
       </div>
     </li>
   );

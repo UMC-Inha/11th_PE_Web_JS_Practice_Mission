@@ -1,5 +1,5 @@
 import { useState, type SubmitEvent } from "react";
-import { useNavigate } from "@tanstack/react-router";
+import { useRouter } from "next/navigation";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { createRating, deleteRating, updateRating, type Rating } from "../../api/ratings/ratings";
 import { useAuthStore } from "../../stores/auth-store";
@@ -7,7 +7,7 @@ import { useMyRatings } from "../../hooks/use-my-ratings";
 
 export function MovieReview({ movieId }: { movieId: number }) {
   const token = useAuthStore((state) => state.accessToken);
-  const navigate = useNavigate();
+  const router = useRouter();
   const queryClient = useQueryClient();
   const ratingsQuery = useMyRatings();
   const savedRating = ratingsQuery.data?.find((rating) => rating.movieId === movieId);
@@ -17,7 +17,7 @@ export function MovieReview({ movieId }: { movieId: number }) {
     내 평점을 불러오지 못했어요. <button type="button" className="text-blue-600" onClick={() => void ratingsQuery.refetch()}>다시 시도</button>
   </div>;
 
-  return <ReviewForm key={`${movieId}-${savedRating?.ratingId ?? "new"}`} movieId={movieId} token={token} savedRating={savedRating} queryClient={queryClient} navigate={navigate} />;
+  return <ReviewForm key={`${movieId}-${savedRating?.ratingId ?? "new"}`} movieId={movieId} token={token} savedRating={savedRating} queryClient={queryClient} router={router} />;
 }
 
 type ReviewFormProps = {
@@ -25,10 +25,16 @@ type ReviewFormProps = {
   token: string | null;
   savedRating: Rating | undefined;
   queryClient: ReturnType<typeof useQueryClient>;
-  navigate: ReturnType<typeof useNavigate>;
+  router: ReturnType<typeof useRouter>;
 };
 
-function ReviewForm({ movieId, token, savedRating, queryClient, navigate }: ReviewFormProps) {
+function ReviewForm({
+  movieId,
+  token,
+  savedRating,
+  queryClient,
+  router,
+}: ReviewFormProps) {
   const [score, setScore] = useState(savedRating?.score ?? 0);
   const [comment, setComment] = useState(savedRating?.comment ?? "");
   const [message, setMessage] = useState("");
@@ -63,7 +69,7 @@ function ReviewForm({ movieId, token, savedRating, queryClient, navigate }: Revi
   function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!token) {
-      void navigate({ to: "/login" });
+      router.push("/login");
       return;
     }
     if (!Number.isInteger(score) || score < 1 || score > 5 || mutation.isPending) {
