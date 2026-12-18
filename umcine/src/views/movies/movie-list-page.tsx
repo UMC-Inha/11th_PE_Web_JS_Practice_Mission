@@ -20,7 +20,7 @@ export function MovieListPage() {
   return (
     <main className="mx-auto w-full max-w-[1126px] flex-1 px-6 py-8 pb-16">
       <h1 className="mb-6 text-left text-[28px] font-extrabold text-app-text-h">
-        영화 목록
+        지금 인기 있는 영화
       </h1>
       {isPending ? (
         <p role="status">영화 목록을 불러오는 중이에요.</p>
